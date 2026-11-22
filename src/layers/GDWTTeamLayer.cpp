@@ -48,6 +48,7 @@ bool GDWTTeamLayer::init(const Team& _team){
         ->setGrowCrossAxis(true)
         ->setGap(35)
     );
+    playersScroll->ignoreAnchorPointForPosition(true);
     playersScroll->m_contentLayer->setContentHeight(playersScroll->getContentHeight());
     alignmentNode->addChild(playersScroll);
 
@@ -69,6 +70,7 @@ bool GDWTTeamLayer::init(const Team& _team){
         ->setAutoGrowAxis(inactiveScroll->getContentHeight())
         ->setGap(11)
     );
+    inactiveScroll->ignoreAnchorPointForPosition(true);
     alignmentNode->addChild(inactiveScroll);
 
     auto inactiveScrollBG = CCScale9Sprite::create("square02b_small.png", {0, 0, 40, 40});

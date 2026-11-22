@@ -31,7 +31,7 @@ bool GDWTMatchLayer::init(const Match& _match){
     nameLabel->setString(match.matchName.c_str());
     nameLabel->setEnabled(false);
     nameLabel->setPositionY(110);
-    nameLabel->getInputNode()->getTextLabel()->setOpacity(255);
+    // nameLabel->getInputNode()->getTextLabel()->setOpacity(255);
     alignmentNode->addChild(nameLabel);
 
     auto cText = CountyTextDisplay::create(match.teams, {300, 40}, false);
@@ -63,6 +63,7 @@ bool GDWTMatchLayer::init(const Match& _match){
         ->setAutoGrowAxis(hostsScrollLayer->getContentHeight())
         ->setGap(11)
     );
+    hostsScrollLayer->ignoreAnchorPointForPosition(true);
     hostsCont->addChild(hostsScrollLayer);
 
     auto hostsScrollLayerBG = CCScale9Sprite::create("square02b_small.png", {0, 0, 40, 40});
@@ -114,6 +115,7 @@ bool GDWTMatchLayer::init(const Match& _match){
         ->setAutoGrowAxis(coHostsScrollLayer->getContentHeight())
         ->setGap(11)
     );
+    coHostsScrollLayer->ignoreAnchorPointForPosition(true);
     coHostsCont->addChild(coHostsScrollLayer);
 
     auto coHostsScrollLayerBG = CCScale9Sprite::create("square02b_small.png", {0, 0, 40, 40});
@@ -163,7 +165,7 @@ bool GDWTMatchLayer::init(const Match& _match){
     dateText->setScale(0.8f);
     dateText->setString(match.date);
     dateText->setEnabled(false);
-    dateText->getInputNode()->getTextLabel()->setOpacity(255);
+    // dateText->getInputNode()->getTextLabel()->setOpacity(255);
     infoCont->addChild(dateText);
 
     auto LiveButtonSprite = CCSprite::createWithSpriteFrameName("gj_twitchIcon_001.png");
@@ -197,7 +199,7 @@ bool GDWTMatchLayer::init(const Match& _match){
     STypeLabelText->getBGSprite()->setOpacity(0);
     STypeLabelText->setEnabled(false);
     STypeLabelText->setString(data::ScoreSystemTypeToString(match.scoreType));
-    STypeLabelText->getInputNode()->getTextLabel()->setOpacity(255);
+    // STypeLabelText->getInputNode()->getTextLabel()->setOpacity(255);
     infoCont->addChild(STypeLabelText);
 
     //
@@ -240,6 +242,7 @@ bool GDWTMatchLayer::init(const Match& _match){
         ->setAutoGrowAxis(levelsListLayer->getContentHeight())
         ->setGap(1)
     );
+    levelsListLayer->ignoreAnchorPointForPosition(true);
     levelsListCont->addChild(levelsListLayer);
 
     GameLevelManager::get()->m_levelManagerDelegate = this;

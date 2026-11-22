@@ -53,6 +53,7 @@ bool GDWTLayer::init(){
         ->setAutoGrowAxis(matchesScrollLayer->getContentHeight())
         ->setGap(1)
     );
+    matchesScrollLayer->ignoreAnchorPointForPosition(true);
     MatchesCont->addChild(matchesScrollLayer);
 
     auto matchesListLabel = CCLabelBMFont::create("Matches", "gjFont17.fnt");
@@ -138,6 +139,7 @@ bool GDWTLayer::init(){
         ->setAutoGrowAxis(teamsScrollLayer->getContentHeight())
         ->setGap(1)
     );
+    teamsScrollLayer->ignoreAnchorPointForPosition(true);
     teamsCont->addChild(teamsScrollLayer);
 
     auto teamsListLabel = CCLabelBMFont::create("teams", "gjFont17.fnt");
@@ -225,6 +227,7 @@ bool GDWTLayer::init(){
         ->setAutoGrowAxis(matchGroupsScrollLayer->getContentHeight())
         ->setGap(1)
     );
+    matchGroupsScrollLayer->ignoreAnchorPointForPosition(true);
     matchGroupsCont->addChild(matchGroupsScrollLayer);
 
     auto matchGroupsListLabel = CCLabelBMFont::create("matchGroups", "gjFont17.fnt");
