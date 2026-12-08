@@ -1,5 +1,5 @@
 # v1.2.29
-- updated for geode V6 beta 2
+- updated for geode V6
 
 # v1.2.28
 - fixed crash on game launch
